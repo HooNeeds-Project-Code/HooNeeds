@@ -9,6 +9,6 @@ cd client && npm install && npm run dev
 
 ## Who codes what
 - **Frontend** (Mushfiq, Isaac): `client/src/pages`, `client/src/components`
-- **Backend** (Enoch, Daniel): `server/routes`, `server/controllers`, `server/models`
+- **Backend** (Enoch, Daniel, Sachin): `server/routes`, `server/controllers`, `server/models`
 
 Every file has a `TODO` comment saying what belongs in it.
