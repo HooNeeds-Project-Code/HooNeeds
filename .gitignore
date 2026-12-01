@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep *.env.example tracked)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Build outputs
+dist/
+client/dist/
+
+# Supabase local CLI temp files
+supabase/.temp/
+
+# Cloudflare local tooling
+.wrangler/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
