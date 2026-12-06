@@ -1,0 +1,44 @@
+.listing-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.listing-card {
+  background: white;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.08);
+
+  transition: .25s;
+}
+
+.listing-card:hover {
+  transform: translateY(-8px);
+}
+
+.listing-card img {
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+}
+
+.listing-content {
+  padding: 18px;
+}
+
+.price {
+  color: #f97316;
+
+  font-weight: bold;
+
+  font-size: 1.25rem;
+}
+
+.condition {
+  color: #6b7280;
+}

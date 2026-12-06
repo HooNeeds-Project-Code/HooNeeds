@@ -1,0 +1,32 @@
+.create-listing-page {
+  min-height: 100vh;
+
+  padding: 60px 20px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #f8fafc,
+      #eef5ff
+    );
+}
+
+.create-listing-header {
+  text-align: center;
+
+  margin-bottom: 40px;
+}
+
+.create-listing-header h1 {
+  color: #143d6b;
+
+  font-size: 3rem;
+
+  margin-bottom: 10px;
+}
+
+.create-listing-header p {
+  color: #64748b;
+
+  font-size: 1.1rem;
+}

@@ -1,0 +1,80 @@
+.image-uploader {
+  width: 100%;
+}
+
+.upload-zone {
+  display: block;
+
+  border: 3px dashed #2563eb;
+
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #eff6ff,
+    #dbeafe
+  );
+
+  padding: 50px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.upload-zone:hover {
+  border-color: #f97316;
+
+  background: linear-gradient(
+    135deg,
+    #fff7ed,
+    #fed7aa
+  );
+}
+
+.upload-content h3 {
+  color: #143d6b;
+
+  margin-bottom: 10px;
+
+  font-size: 1.4rem;
+}
+
+.upload-content p {
+  color: #64748b;
+}
+
+.upload-zone input {
+  display: none;
+}
+
+.preview-grid {
+  margin-top: 25px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.preview-grid img {
+  width: 130px;
+
+  height: 130px;
+
+  object-fit: cover;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.12);
+
+  transition: 0.2s ease;
+}
+
+.preview-grid img:hover {
+  transform: scale(1.05);
+}
