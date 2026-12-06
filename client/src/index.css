@@ -1,1 +1,170 @@
 /* TODO: global styles. UVA blue #232d4b, UVA orange #e57200 */
+:root {
+  font-family: Arial, sans-serif;
+  color: #232d4b;
+  background: #f6f3ed;
+  --navy: #232d4b;
+  --deep-navy: #161e35;
+  --orange: #e57200;
+  --ink-orange: #8a4100;
+  --paper: #f6f3ed;
+  --line: #d8d5ce;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a { color: var(--ink-orange); }
+
+:focus-visible {
+  outline: 3px solid #bc5b00;
+  outline-offset: 4px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  padding: 1rem max(1.25rem, calc((100vw - 72rem) / 2));
+  background: var(--deep-navy);
+  border-bottom: 1px solid #515a73;
+}
+
+.site-nav a,
+.site-nav button {
+  color: white;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 0.45em;
+}
+
+.site-nav .site-brand {
+  font: bold 1.7rem Georgia, serif;
+  border-left: 4px solid var(--orange);
+  padding-left: 0.65rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.site-nav button {
+  background: transparent;
+  border: 1px solid #aab2c5;
+  padding: 0.45rem 0.7rem;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.page-shell {
+  width: min(calc(100% - 2rem), 72rem);
+  margin: clamp(2.5rem, 7vw, 5rem) auto;
+}
+
+.page-shell h1,
+.create-listing-header h1 {
+  font: bold clamp(2.3rem, 6vw, 4rem)/1.05 Georgia, serif;
+  margin: 0 0 1.5rem;
+}
+
+.page-shell .listing-grid { margin-top: 2rem; }
+
+.detail-page,
+.auth-page {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--orange);
+}
+
+.detail-page { max-width: 54rem; }
+.detail-page h1 { margin-top: 1.25rem; }
+.auth-page { max-width: 34rem; }
+
+.auth-page fieldset {
+  display: grid;
+  gap: 1rem;
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.auth-page label { display: grid; gap: 0.35rem; }
+.auth-page input {
+  width: 100%;
+  border: 1px solid #777f92;
+  padding: 0.7rem;
+}
+
+.auth-page button,
+.filter-bar button,
+.listing-form .submit-btn {
+  background: var(--orange);
+  color: var(--deep-navy);
+  border: 0;
+  border-radius: 0;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+}
+
+.auth-page button:disabled { cursor: default; opacity: 0.65; }
+
+main .filter-bar {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--deep-navy);
+  border-left: 4px solid var(--orange);
+  justify-content: flex-start;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+}
+
+main .filter-bar input,
+main .filter-bar select {
+  border: 1px solid #aab2c5;
+  border-radius: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+main .filter-bar .search-input { flex: 1 1 13rem; }
+main .filter-bar input[type="number"] { width: 7.5rem; }
+
+main .listing-card {
+  height: 100%;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+main .listing-card:hover { transform: none; border-color: var(--ink-orange); }
+main .listing-card .price { color: var(--ink-orange); }
+
+main .create-listing-page { background: var(--paper); min-height: auto; }
+main .create-listing-header { text-align: left; max-width: 52rem; margin: 0 auto 2rem; }
+main .create-listing-header h1 { color: var(--navy); }
+main .listing-form { max-width: 52rem; border-radius: 0; box-shadow: none; border-top: 4px solid var(--orange); }
+main .listing-form input,
+main .listing-form select,
+main .listing-form textarea { border-radius: 0; border-color: #777f92; }
+main .upload-zone { background: var(--paper); border-color: #777f92; border-radius: 0; padding: 1.25rem; }
+main .upload-zone:hover { background: #fff5e8; border-color: var(--ink-orange); }
+
+@media (max-width: 36rem) {
+  .site-nav { align-items: flex-start; flex-direction: column; }
+  main .listing-form .form-row { grid-template-columns: minmax(0, 1fr); }
+}
+

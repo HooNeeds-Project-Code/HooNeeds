@@ -68,7 +68,7 @@ export default function LogIn() {
   const expiredLink = recoveryLink && !recovering;
 
   return (
-    <section aria-labelledby="login-title">
+    <section className="page-shell auth-page" aria-labelledby="login-title">
       <h1 id="login-title">{title}</h1>
       {loading ? <p role="status">Checking your session…</p> : expiredLink ? (
         <>

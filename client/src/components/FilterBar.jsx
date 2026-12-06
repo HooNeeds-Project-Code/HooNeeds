@@ -1,33 +1,41 @@
 // TODO: Search, category, condition, min/max price, sort
 import "./FilterBar.css";
 
-export default function FilterBar() {
+export default function FilterBar({ filters }) {
   return (
-    <div className="filter-bar">
+    <form key={filters?.toString()} method="get" action="/listings" className="filter-bar">
       <input
-        type="text"
+        type="search"
+        name="search"
+        aria-label="Search listings by title"
         className="search-input"
         placeholder="Search listings..."
+        defaultValue={filters?.get('search') ?? ''}
       />
 
-      <select>
-        <option>All Categories</option>
+      <select name="category" aria-label="Category" defaultValue={filters?.get('category') ?? ''}>
+        <option value="">All Categories</option>
         <option>Textbooks</option>
         <option>Electronics</option>
         <option>Furniture</option>
+        <option>Clothing</option>
+        <option>Sports</option>
+        <option>Transportation</option>
       </select>
 
-      <select>
-        <option>Any Condition</option>
+      <select name="condition" aria-label="Condition" defaultValue={filters?.get('condition') ?? ''}>
+        <option value="">Any Condition</option>
         <option>New</option>
         <option>Like New</option>
         <option>Used</option>
       </select>
 
-      <input type="number" placeholder="Min $" />
-      <input type="number" placeholder="Max $" />
+      <input type="number" name="minPrice" min="0" step="0.01" aria-label="Minimum price"
+        placeholder="Min $" defaultValue={filters?.get('minPrice') ?? ''} />
+      <input type="number" name="maxPrice" min="0" step="0.01" aria-label="Maximum price"
+        placeholder="Max $" defaultValue={filters?.get('maxPrice') ?? ''} />
 
-      <button>Search</button>
-    </div>
+      <button type="submit">Search</button>
+    </form>
   );
 }

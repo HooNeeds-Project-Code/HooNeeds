@@ -30,3 +30,10 @@
 
   font-size: 1.1rem;
 }
+.listing-demo-notice {
+  max-width: 52rem;
+  margin: 1rem auto 0;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--orange);
+  background: white;
+}

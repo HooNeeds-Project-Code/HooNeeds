@@ -1,117 +1,63 @@
-body {
-  margin: 0;
-  background: #f8fafc;
-}
-
-.home-page {
-  font-family: Inter, Arial, sans-serif;
-}
-
 .hero {
-  min-height: 75vh;
-
+  color: white;
   background:
-    radial-gradient(circle at top right,
-      rgba(249, 115, 22, 0.35),
-      transparent 35%),
-    linear-gradient(
-      135deg,
-      #143d6b,
-      #2563eb
-    );
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 80px 20px;
+    radial-gradient(ellipse at 90% 10%, #485674 0%, transparent 52%),
+    linear-gradient(115deg, #161e35, #232d4b 75%);
+  border-bottom: 4px solid var(--orange);
+  padding: clamp(3rem, 9vw, 7rem) 1rem clamp(2rem, 5vw, 4rem);
 }
 
-.hero-content {
-  max-width: 1100px;
-  width: 100%;
-  text-align: center;
-  color: white;
+.hero-content,
+.categories,
+.listings-section {
+  width: min(100%, 72rem);
+  margin: auto;
 }
 
 .hero h1 {
-  font-size: clamp(4rem, 10vw, 7rem);
-
   margin: 0;
-  letter-spacing: -2px;
+  font: bold clamp(3rem, 9vw, 7rem)/1 Georgia, serif;
 }
 
 .hero p {
-  font-size: 1.3rem;
-
-  opacity: 0.9;
-
-  margin-top: 15px;
-  margin-bottom: 40px;
+  max-width: 32rem;
+  margin: 1rem 0 2.5rem;
+  font-size: clamp(1.1rem, 3vw, 1.45rem);
+  line-height: 1.5;
+  color: #edf0f7;
 }
 
 .categories,
 .listings-section {
-  max-width: 1200px;
-
-  margin: auto;
-
-  padding: 80px 20px;
+  width: min(calc(100% - 2rem), 72rem);
+  padding: 2.75rem 0;
 }
 
 .categories h2,
 .listings-section h2 {
-  text-align: center;
-
-  margin-bottom: 40px;
-
-  font-size: 2rem;
-
-  color: #143d6b;
+  margin: 0 0 1.2rem;
+  font: bold clamp(1.7rem, 4vw, 2.35rem)/1.2 Georgia, serif;
 }
 
-.category-grid {
+.category-grid,
+.listing-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(220px, 1fr));
-
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
 }
 
 .category-card {
+  display: block;
   background: white;
-
-  border-radius: 22px;
-
-  padding: 40px;
-
-  text-align: center;
-
-  font-size: 1.15rem;
-
-  font-weight: 600;
-
-  box-shadow:
-    0 15px 35px rgba(0,0,0,.06);
-
-  transition: all .25s ease;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  padding: 1rem;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-.category-card:hover {
-  transform: translateY(-8px);
+.category-card:hover { text-decoration: underline; }
 
-  box-shadow:
-    0 20px 45px rgba(0,0,0,.12);
+.listings-section { border-top: 1px solid var(--line); }
 
-  border-top: 5px solid #f97316;
-}
-
-.listing-grid {
-  display: grid;
-
-  gap: 24px;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(280px, 1fr));
-}

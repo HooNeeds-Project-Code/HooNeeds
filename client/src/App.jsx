@@ -30,12 +30,12 @@ export default function App() {
           <Route path="/login" element={<LogIn />} />
           <Route path="/listings/:id" element={<ListingDetail />} />
           <Route path="/users/:id" element={<UserProfile />} />
+          <Route path="/listings/new" element={<CreateListing />} />
+          <Route path="/messages" element={<Messages />} />
+          <Route path="/messages/:conversationId" element={<Messages />} />
           <Route element={<ProtectedRoute user={user} loading={loading} />}>
-            <Route path="/listings/new" element={<CreateListing />} />
             <Route path="/listings/:id/edit" element={<EditListing />} />
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/messages" element={<Messages />} />
-            <Route path="/messages/:conversationId" element={<Messages />} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

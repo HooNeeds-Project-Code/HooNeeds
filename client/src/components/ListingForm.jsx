@@ -2,15 +2,17 @@
 import "./ListingForm.css";
 import ImageUploader from "./ImageUploader";
 
-export default function ListingForm() {
+export default function ListingForm({ onSubmit, submitLabel = 'Post Listing' }) {
   return (
-    <form className="listing-form">
+    <form className="listing-form" onSubmit={onSubmit}>
       <h2>Create Your Listing</h2>
 
       <div className="form-group">
         <label>Title</label>
         <input
           type="text"
+          required
+          aria-label="Title"
           placeholder="What are you selling?"
         />
       </div>
@@ -77,7 +79,7 @@ export default function ListingForm() {
         type="submit"
         className="submit-btn"
       >
-        Post Listing
+        {submitLabel}
       </button>
     </form>
   );

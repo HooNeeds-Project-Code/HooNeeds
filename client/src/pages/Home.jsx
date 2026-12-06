@@ -1,7 +1,9 @@
+import { Link } from 'react-router-dom';
 // TODO: Hero + search bar, category tiles, recent listings grid
 import "./Home.css";
 import FilterBar from "../components/FilterBar";
-import ListingCard from "../components/ListingCard";
+import ListingCard from '../components/ListingCard';
+import { sampleListings } from '../data/sampleListings.js';
 
 export default function Home() {
   return (
@@ -21,12 +23,12 @@ export default function Home() {
         <h2>Browse Categories</h2>
 
         <div className="category-grid">
-          <div className="category-card">📚 Textbooks</div>
-          <div className="category-card">💻 Electronics</div>
-          <div className="category-card">🛏 Furniture</div>
-          <div className="category-card">👕 Clothing</div>
-          <div className="category-card">🏈 Sports</div>
-          <div className="category-card">🚲 Transportation</div>
+          <Link className="category-card" to="/listings?category=Textbooks">Textbooks</Link>
+          <Link className="category-card" to="/listings?category=Electronics">Electronics</Link>
+          <Link className="category-card" to="/listings?category=Furniture">Furniture</Link>
+          <Link className="category-card" to="/listings?category=Clothing">Clothing</Link>
+          <Link className="category-card" to="/listings?category=Sports">Sports</Link>
+          <Link className="category-card" to="/listings?category=Transportation">Transportation</Link>
         </div>
       </section>
 
@@ -34,10 +36,7 @@ export default function Home() {
         <h2>Recent Listings</h2>
 
         <div className="listing-grid">
-          <ListingCard />
-          <ListingCard />
-          <ListingCard />
-          <ListingCard />
+          {sampleListings.map((listing) => <ListingCard key={listing.id} {...listing} />)}
         </div>
       </section>
     </div>
